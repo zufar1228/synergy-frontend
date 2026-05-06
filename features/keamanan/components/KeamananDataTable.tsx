@@ -117,6 +117,56 @@ function getHighConfAttrs(
   return result;
 }
 
+function getConfidenceValue(log: KeamananLog) {
+  return typeof log.confidence === 'number' && log.confidence > 0
+    ? Math.round(log.confidence * 100)
+    : null;
+}
+
+function ReviewConfidencePanel({ log }: { log: KeamananLog }) {
+  const confidenceValue = getConfidenceValue(log);
+
+  return (
+    <div className="mt-4 p-3 bg-secondary-background border-2 border-border rounded-base shadow-[2px_2px_0px_0px_var(--border)]">
+      <div className="flex items-center gap-2 mb-2">
+        <Target className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <h4 className="text-sm font-heading font-bold text-foreground">
+          Confidence YOLO
+        </h4>
+      </div>
+      {confidenceValue !== null ? (
+        <div className="space-y-2">
+          <div className="flex items-end justify-between gap-3">
+            <p className="text-3xl font-bold tabular-nums text-foreground">
+              {confidenceValue}%
+            </p>
+            <span className="text-xs text-muted-foreground">
+              Tingkat keyakinan deteksi orang
+            </span>
+          </div>
+          <div className="h-2.5 rounded-full bg-muted overflow-hidden">
+            <div
+              className={cn(
+                'h-full rounded-full transition-all',
+                confidenceValue >= 80
+                  ? 'bg-green-500'
+                  : confidenceValue >= 50
+                    ? 'bg-yellow-500'
+                    : 'bg-red-500'
+              )}
+              style={{ width: `${confidenceValue}%` }}
+            />
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          Persentase confidence YOLO tidak tersedia untuk deteksi ini.
+        </p>
+      )}
+    </div>
+  );
+}
+
 // --- Expandable Review Form ---
 const ExpandableReviewForm = ({
   log,
@@ -186,6 +236,7 @@ const ExpandableReviewForm = ({
               className="rounded-md border max-h-64 w-full object-contain"
             />
           </a>
+          <ReviewConfidencePanel log={log} />
           {highConfAttrs.length > 0 && (
             <div className="mt-4 p-3 bg-secondary-background border-2 border-border rounded-base shadow-[2px_2px_0px_0px_var(--border)]">
               <h4 className="text-sm font-heading font-bold text-foreground mb-2">
@@ -328,6 +379,7 @@ const CardReviewDialog = ({
   }
 
   const highConfAttrs = getHighConfAttrs(log);
+  const confidenceValue = getConfidenceValue(log);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -336,8 +388,8 @@ const CardReviewDialog = ({
           <DialogTitle>Review Deteksi Keamanan</DialogTitle>
           <DialogDescription>
             {format(new Date(log.created_at), 'dd MMM yyyy, HH:mm:ss')} —{' '}
-            {typeof log.confidence === 'number' && log.confidence > 0
-              ? `Confidence: ${Math.round(log.confidence * 100)}%`
+            {confidenceValue !== null
+              ? `Confidence: ${confidenceValue}%`
               : 'No confidence data'}
           </DialogDescription>
         </DialogHeader>
@@ -351,6 +403,7 @@ const CardReviewDialog = ({
                 className="rounded-md border-2 border-border max-h-64 w-full object-contain"
               />
             </a>
+              <ReviewConfidencePanel log={log} />
             {highConfAttrs.length > 0 && (
               <div className="p-3 border-2 border-border rounded-base">
                 <h4 className="text-sm font-heading font-bold mb-2">
@@ -440,10 +493,7 @@ const DetectionCard = ({
   onReview: (log: KeamananLog) => void;
 }) => {
   const highConfAttrs = getHighConfAttrs(log);
-  const confidenceValue =
-    typeof log.confidence === 'number' && log.confidence > 0
-      ? Math.round(log.confidence * 100)
-      : null;
+  const confidenceValue = getConfidenceValue(log);
 
   return (
     <Card
