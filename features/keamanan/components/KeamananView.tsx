@@ -312,6 +312,11 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
     return getHighConfidenceAttributes(latestLog);
   }, [latestLog]);
 
+  const latestConfidence =
+    typeof latestLog?.confidence === 'number' && latestLog.confidence > 0
+      ? Math.round(latestLog.confidence * 100)
+      : null;
+
   // Helper to safely format dates only on client
   const formatDate = (dateStr: string, fmt: string) => {
     if (!mounted) return '';
@@ -410,24 +415,50 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
               {/* Info side */}
               <div className="md:col-span-1 flex flex-col gap-3 min-w-0">
                 <div className="rounded-base border-2 border-border p-3 overflow-hidden">
-                  <p className="text-xs text-muted-foreground">Confidence</p>
-                  <p
-                    className={cn(
-                      'text-2xl font-bold',
-                      typeof latestLog.confidence === 'number' &&
-                        latestLog.confidence > 0.8
-                        ? 'text-green-600'
-                        : typeof latestLog.confidence === 'number' &&
-                            latestLog.confidence > 0.5
-                          ? 'text-yellow-600'
-                          : 'text-muted-foreground'
-                    )}
-                  >
-                    {typeof latestLog.confidence === 'number' &&
-                    latestLog.confidence > 0
-                      ? `${Math.round(latestLog.confidence * 100)}%`
-                      : '-'}
-                  </p>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Target className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <p className="text-xs text-muted-foreground">
+                      Confidence YOLO
+                    </p>
+                  </div>
+                  {latestConfidence !== null ? (
+                    <div className="space-y-2">
+                      <div className="flex items-end justify-between gap-3">
+                        <p
+                          className={cn(
+                            'text-3xl font-bold tabular-nums',
+                            latestConfidence >= 80
+                              ? 'text-green-600'
+                              : latestConfidence >= 50
+                                ? 'text-yellow-600'
+                                : 'text-red-600'
+                          )}
+                        >
+                          {latestConfidence}%
+                        </p>
+                        <span className="text-xs text-muted-foreground text-right">
+                          Tingkat keyakinan model YOLO
+                        </span>
+                      </div>
+                      <div className="h-2.5 rounded-full bg-muted overflow-hidden">
+                        <div
+                          className={cn(
+                            'h-full rounded-full transition-all',
+                            latestConfidence >= 80
+                              ? 'bg-green-500'
+                              : latestConfidence >= 50
+                                ? 'bg-yellow-500'
+                                : 'bg-red-500'
+                          )}
+                          style={{ width: `${latestConfidence}%` }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">
+                      Persentase confidence YOLO belum tersedia.
+                    </p>
+                  )}
                 </div>
 
                 <div className="rounded-base border-2 border-border p-3 overflow-hidden">
