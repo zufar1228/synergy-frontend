@@ -275,8 +275,12 @@ const ExpandableReviewForm = ({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
+                      {field.value === 'resolved' && (
+                        <SelectItem value="resolved" disabled>
+                          Resolved
+                        </SelectItem>
+                      )}
                       <SelectItem value="acknowledged">Acknowledged</SelectItem>
-                      <SelectItem value="resolved">Resolved</SelectItem>
                       <SelectItem value="false_alarm">False Alarm</SelectItem>
                     </SelectContent>
                   </Select>
@@ -443,10 +447,14 @@ const CardReviewDialog = ({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
+                        {field.value === 'resolved' && (
+                          <SelectItem value="resolved" disabled>
+                            Resolved
+                          </SelectItem>
+                        )}
                         <SelectItem value="acknowledged">
                           Acknowledged
                         </SelectItem>
-                        <SelectItem value="resolved">Resolved</SelectItem>
                         <SelectItem value="false_alarm">False Alarm</SelectItem>
                       </SelectContent>
                     </Select>
