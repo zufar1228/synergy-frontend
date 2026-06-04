@@ -325,8 +325,7 @@ export const DEMO_LINGKUNGAN_LOGS = [
     status: 'unacknowledged',
     acknowledged_by: null,
     acknowledged_at: null,
-    notes: null,
-    notification_sent_at: null
+    notes: null
   },
   {
     id: 'demo-llog-002',
@@ -338,8 +337,7 @@ export const DEMO_LINGKUNGAN_LOGS = [
     status: 'acknowledged',
     acknowledged_by: 'demo-user-001',
     acknowledged_at: minutesAgo(10),
-    notes: 'Humidity tinggi, fan dinyalakan',
-    notification_sent_at: minutesAgo(15)
+    notes: 'Humidity tinggi, fan dinyalakan'
   }
 ];
 
@@ -394,7 +392,6 @@ export const DEMO_INTRUSI_STATUS = {
     acknowledged_by: 'demo-user-001',
     acknowledged_at: minutesAgo(25),
     notes: null,
-    notification_sent_at: null,
     device: { id: DEV_INTRUSI_1, name: 'Sensor Pintu B1' }
   },
   latest_alarm: null
@@ -415,7 +412,6 @@ export const DEMO_INTRUSI_LOGS = [
     acknowledged_by: 'demo-user-001',
     acknowledged_at: minutesAgo(25),
     notes: null,
-    notification_sent_at: null,
     device: { id: DEV_INTRUSI_1, name: 'Sensor Pintu B1' }
   },
   {
@@ -432,7 +428,6 @@ export const DEMO_INTRUSI_LOGS = [
     acknowledged_by: 'demo-user-002',
     acknowledged_at: hoursAgo(1),
     notes: 'Getaran kecil, bukan ancaman',
-    notification_sent_at: hoursAgo(2),
     device: { id: DEV_INTRUSI_1, name: 'Sensor Pintu B1' }
   },
   {
@@ -449,7 +444,6 @@ export const DEMO_INTRUSI_LOGS = [
     acknowledged_by: null,
     acknowledged_at: null,
     notes: null,
-    notification_sent_at: null,
     device: { id: DEV_INTRUSI_1, name: 'Sensor Pintu B1' }
   },
   {
@@ -466,7 +460,6 @@ export const DEMO_INTRUSI_LOGS = [
     acknowledged_by: 'demo-user-001',
     acknowledged_at: hoursAgo(7),
     notes: 'False alarm — petugas mengonfirmasi.',
-    notification_sent_at: hoursAgo(8),
     device: { id: DEV_INTRUSI_1, name: 'Sensor Pintu B1' }
   }
 ];
@@ -486,10 +479,7 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: minutesAgo(10),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 120, y: 80, width: 200, height: 300 },
     confidence: 0.92,
-    attributes: { type: 'person' },
     status: 'unacknowledged',
     notes: null,
     device: { name: 'Kamera CCTV A1' }
@@ -499,10 +489,7 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(1),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 200, y: 100, width: 180, height: 280 },
     confidence: 0.87,
-    attributes: { type: 'person' },
     status: 'acknowledged',
     notes: 'Petugas kebersihan',
     device: { name: 'Kamera CCTV A1' }
@@ -512,10 +499,7 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(3),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: null,
     confidence: 0.65,
-    attributes: { type: 'person' },
     status: 'false_alarm',
     notes: 'Bayangan terdeteksi sebagai orang',
     device: { name: 'Kamera CCTV A1' }
@@ -525,10 +509,7 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(5),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 100, y: 60, width: 220, height: 310 },
     confidence: 0.95,
-    attributes: { type: 'person' },
     status: 'resolved',
     notes: 'Teridentifikasi: kurir pengiriman.',
     device: { name: 'Kamera CCTV A1' }

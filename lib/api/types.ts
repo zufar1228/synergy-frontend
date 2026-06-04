@@ -159,13 +159,13 @@ export interface KeamananLog {
   device_id: string;
   created_at: string;
   image_url: string;
-  detected: boolean;
-  box: object | null;
   confidence: number | null;
-  attributes: object | null;
+  person_count?: number | null;
   status: 'unacknowledged' | 'acknowledged' | 'resolved' | 'false_alarm';
   notes: string | null;
-  device: { name: string };
+  acknowledged_by?: string | null;
+  acknowledged_at?: string | null;
+  device?: { name: string };
 }
 
 // --- Device Status ---
@@ -242,7 +242,6 @@ export interface IntrusiLog {
   acknowledged_by: string | null;
   acknowledged_at: string | null;
   notes: string | null;
-  notification_sent_at: string | null;
   device?: { id: string; name: string };
 }
 
@@ -282,7 +281,6 @@ export interface LingkunganLog {
   acknowledged_by: string | null;
   acknowledged_at: string | null;
   notes: string | null;
-  notification_sent_at: string | null;
 }
 
 export interface LingkunganStatus {

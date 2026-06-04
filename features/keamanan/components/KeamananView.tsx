@@ -44,34 +44,6 @@ import {
 import type { KeamananLog } from '@/lib/api';
 
 // ====================================================
-// HELPER: Filter atribut confidence > 50%
-// ====================================================
-function getHighConfidenceAttributes(
-  log: KeamananLog
-): { attribute: string; confidence: number }[] {
-  if (!log.attributes || !Array.isArray(log.attributes)) return [];
-  const result: { attribute: string; confidence: number }[] = [];
-  for (const person of log.attributes as any[]) {
-    const attrs = person.attributes || [person];
-    if (!Array.isArray(attrs)) continue;
-    for (const a of attrs) {
-      const conf = typeof a.confidence === 'number' ? a.confidence : 0;
-      if (conf > 0.5 && a.attribute && !a.attribute.includes('not wearing')) {
-        result.push({
-          attribute: a.attribute
-            .replace('person wearing a ', '')
-            .replace(' shirt', '')
-            .replace(' hat', 'topi')
-            .replace(' glasses', 'kacamata'),
-          confidence: conf
-        });
-      }
-    }
-  }
-  return result;
-}
-
-// ====================================================
 // COMPONENT
 // ====================================================
 export const KeamananView = ({ initialData }: { initialData: any }) => {
@@ -307,11 +279,6 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
     tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const previewAttributes = useMemo(() => {
-    if (!latestLog) return [];
-    return getHighConfidenceAttributes(latestLog);
-  }, [latestLog]);
-
   const latestConfidence =
     typeof latestLog?.confidence === 'number' && latestLog.confidence > 0
       ? Math.round(latestLog.confidence * 100)
@@ -478,36 +445,6 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
                     {latestLog.status.replace('_', ' ')}
                   </p>
                 </div>
-
-                {previewAttributes.length > 0 && (
-                  <div className="rounded-base border-2 border-border p-3 overflow-hidden">
-                    <p className="text-xs text-muted-foreground mb-2">
-                      Atribut Terdeteksi
-                    </p>
-                    <div className="space-y-1.5">
-                      {previewAttributes.map((attr, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center justify-between gap-2"
-                        >
-                          <span className="capitalize text-sm truncate">
-                            {attr.attribute}
-                          </span>
-                          <span
-                            className={cn(
-                              'text-xs font-semibold shrink-0 tabular-nums',
-                              attr.confidence > 0.8
-                                ? 'text-green-600'
-                                : 'text-yellow-600'
-                            )}
-                          >
-                            {Math.round(attr.confidence * 100)}%
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
                 {latestLog.notes && (
                   <div className="rounded-base border-2 border-border p-3 overflow-hidden">
