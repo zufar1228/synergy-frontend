@@ -486,12 +486,12 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: minutesAgo(10),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 120, y: 80, width: 200, height: 300 },
     confidence: 0.92,
-    attributes: { type: 'person' },
+    person_count: 1,
     status: 'unacknowledged',
     notes: null,
+    acknowledged_by: null,
+    acknowledged_at: null,
     device: { name: 'Kamera CCTV A1' }
   },
   {
@@ -499,12 +499,12 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(1),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 200, y: 100, width: 180, height: 280 },
     confidence: 0.87,
-    attributes: { type: 'person' },
+    person_count: 1,
     status: 'acknowledged',
     notes: 'Petugas kebersihan',
+    acknowledged_by: 'demo-user-001',
+    acknowledged_at: minutesAgo(45),
     device: { name: 'Kamera CCTV A1' }
   },
   {
@@ -512,12 +512,12 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(3),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: null,
     confidence: 0.65,
-    attributes: { type: 'person' },
+    person_count: 0,
     status: 'false_alarm',
     notes: 'Bayangan terdeteksi sebagai orang',
+    acknowledged_by: 'demo-user-002',
+    acknowledged_at: hoursAgo(2),
     device: { name: 'Kamera CCTV A1' }
   },
   {
@@ -525,12 +525,12 @@ export const DEMO_KEAMANAN_LOGS = [
     device_id: DEV_KEAMANAN_1,
     created_at: hoursAgo(5),
     image_url: '/demo-detection.svg',
-    detected: true,
-    box: { x: 100, y: 60, width: 220, height: 310 },
     confidence: 0.95,
-    attributes: { type: 'person' },
+    person_count: 1,
     status: 'resolved',
     notes: 'Teridentifikasi: kurir pengiriman.',
+    acknowledged_by: 'demo-user-001',
+    acknowledged_at: hoursAgo(4),
     device: { name: 'Kamera CCTV A1' }
   }
 ];

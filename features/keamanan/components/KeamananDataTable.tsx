@@ -91,31 +91,7 @@ const formSchema = z.object({
 });
 type FormData = z.infer<typeof formSchema>;
 
-// --- Helper: filter attributes > 50% confidence ---
-function getHighConfAttrs(
-  log: KeamananLog
-): { attribute: string; confidence: number }[] {
-  if (!log.attributes || !Array.isArray(log.attributes)) return [];
-  const result: { attribute: string; confidence: number }[] = [];
-  for (const person of log.attributes as any[]) {
-    const attrs = person.attributes || [person];
-    if (!Array.isArray(attrs)) continue;
-    for (const a of attrs) {
-      const conf = typeof a.confidence === 'number' ? a.confidence : 0;
-      if (conf > 0.5 && a.attribute && !a.attribute.includes('not wearing')) {
-        result.push({
-          attribute: a.attribute
-            .replace('person wearing a ', '')
-            .replace(' shirt', '')
-            .replace(' hat', 'topi')
-            .replace(' glasses', 'kacamata'),
-          confidence: conf
-        });
-      }
-    }
-  }
-  return result;
-}
+
 
 function getConfidenceValue(log: KeamananLog) {
   return typeof log.confidence === 'number' && log.confidence > 0
@@ -215,7 +191,7 @@ const ExpandableReviewForm = ({
     }
   }
 
-  const highConfAttrs = getHighConfAttrs(log);
+
 
   return (
     <div className="p-4 sm:p-6 bg-secondary border-y-2 border-border max-w-full overflow-hidden animate-in fade-in-0 slide-in-from-top-2 duration-300 font-base text-foreground">
@@ -237,23 +213,7 @@ const ExpandableReviewForm = ({
             />
           </a>
           <ReviewConfidencePanel log={log} />
-          {highConfAttrs.length > 0 && (
-            <div className="mt-4 p-3 bg-secondary-background border-2 border-border rounded-base shadow-[2px_2px_0px_0px_var(--border)]">
-              <h4 className="text-sm font-heading font-bold text-foreground mb-2">
-                Atribut Terdeteksi
-              </h4>
-              <ul className="list-disc list-inside space-y-1 text-xs text-muted-foreground font-medium">
-                {highConfAttrs.map((attr, i) => (
-                  <li key={i}>
-                    <span className="capitalize">{attr.attribute}</span>
-                    <span className="text-muted-foreground ml-1">
-                      ({Math.round(attr.confidence * 100)}%)
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+
         </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -382,7 +342,7 @@ const CardReviewDialog = ({
     }
   }
 
-  const highConfAttrs = getHighConfAttrs(log);
+
   const confidenceValue = getConfidenceValue(log);
 
   return (
@@ -408,23 +368,7 @@ const CardReviewDialog = ({
               />
             </a>
               <ReviewConfidencePanel log={log} />
-            {highConfAttrs.length > 0 && (
-              <div className="p-3 border-2 border-border rounded-base">
-                <h4 className="text-sm font-heading font-bold mb-2">
-                  Atribut Terdeteksi
-                </h4>
-                <ul className="list-disc list-inside space-y-1 text-xs text-muted-foreground font-medium">
-                  {highConfAttrs.map((attr, i) => (
-                    <li key={i}>
-                      <span className="capitalize">{attr.attribute}</span>
-                      <span className="text-muted-foreground ml-1">
-                        ({Math.round(attr.confidence * 100)}%)
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+
           </div>
           {/* Right: form */}
           <Form {...form}>
@@ -500,7 +444,7 @@ const DetectionCard = ({
   isNew: boolean;
   onReview: (log: KeamananLog) => void;
 }) => {
-  const highConfAttrs = getHighConfAttrs(log);
+
   const confidenceValue = getConfidenceValue(log);
 
   return (
@@ -576,24 +520,7 @@ const DetectionCard = ({
           </div>
         )}
 
-        {/* Detected attributes */}
-        {highConfAttrs.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {highConfAttrs.slice(0, 3).map((attr, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground capitalize"
-              >
-                {attr.attribute}
-              </span>
-            ))}
-            {highConfAttrs.length > 3 && (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-muted text-muted-foreground">
-                +{highConfAttrs.length - 3}
-              </span>
-            )}
-          </div>
-        )}
+
 
         {/* Notes preview */}
         {log.notes && (

@@ -159,12 +159,12 @@ export interface KeamananLog {
   device_id: string;
   created_at: string;
   image_url: string;
-  detected: boolean;
-  box: object | null;
   confidence: number | null;
-  attributes: object | null;
+  person_count: number | null;
   status: 'unacknowledged' | 'acknowledged' | 'resolved' | 'false_alarm';
   notes: string | null;
+  acknowledged_by: string | null;
+  acknowledged_at: string | null;
   device: { name: string };
 }
 
