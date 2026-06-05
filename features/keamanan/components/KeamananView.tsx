@@ -39,36 +39,51 @@ import {
   Bell,
   CheckCircle2,
   Target,
-  X
+  X,
+  Download
 } from 'lucide-react';
 import type { KeamananLog } from '@/lib/api';
 
 // ====================================================
-// HELPER: Filter atribut confidence > 50%
+// HELPER: Export CSV
 // ====================================================
-function getHighConfidenceAttributes(
-  log: KeamananLog
-): { attribute: string; confidence: number }[] {
-  if (!log.attributes || !Array.isArray(log.attributes)) return [];
-  const result: { attribute: string; confidence: number }[] = [];
-  for (const person of log.attributes as any[]) {
-    const attrs = person.attributes || [person];
-    if (!Array.isArray(attrs)) continue;
-    for (const a of attrs) {
-      const conf = typeof a.confidence === 'number' ? a.confidence : 0;
-      if (conf > 0.5 && a.attribute && !a.attribute.includes('not wearing')) {
-        result.push({
-          attribute: a.attribute
-            .replace('person wearing a ', '')
-            .replace(' shirt', '')
-            .replace(' hat', 'topi')
-            .replace(' glasses', 'kacamata'),
-          confidence: conf
-        });
-      }
+function exportLogsToCSV(logs: KeamananLog[]) {
+  const headers = [
+    'created_at',
+    'device_id',
+    'image_url',
+    'confidence',
+    'person_count',
+    'status',
+    'notes',
+    'acknowledged_by',
+    'acknowledged_at'
+  ];
+
+  const escapeCSV = (value: string | number | null | undefined): string => {
+    if (value === null || value === undefined) return '';
+    const str = String(value);
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
     }
-  }
-  return result;
+    return str;
+  };
+
+  const rows = logs.map((log) =>
+    headers.map((h) => escapeCSV((log as any)[h])).join(',')
+  );
+
+  const csvContent = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const dateStr = format(new Date(), 'yyyy-MM-dd');
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `keamanan_log_${dateStr}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 // ====================================================
@@ -307,10 +322,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
     tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const previewAttributes = useMemo(() => {
-    if (!latestLog) return [];
-    return getHighConfidenceAttributes(latestLog);
-  }, [latestLog]);
+
 
   const latestConfidence =
     typeof latestLog?.confidence === 'number' && latestLog.confidence > 0
@@ -332,7 +344,19 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
       {/* Header + Date Picker */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between items-start gap-2 pb-2 md:pb-3">
         <AnimatedPageTitle systemType="keamanan" areaId={areaId} />
-        <DateRangePicker className="w-full md:w-auto" />
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <DateRangePicker className="w-full md:w-auto" />
+          <Button
+            variant="neutral"
+            size="sm"
+            className="shrink-0"
+            onClick={() => exportLogsToCSV(logs)}
+            disabled={logs.length === 0}
+          >
+            <Download className="mr-1.5 h-3.5 w-3.5" />
+            Export CSV
+          </Button>
+        </div>
       </div>
 
       {/* ============================================ */}
@@ -479,35 +503,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
                   </p>
                 </div>
 
-                {previewAttributes.length > 0 && (
-                  <div className="rounded-base border-2 border-border p-3 overflow-hidden">
-                    <p className="text-xs text-muted-foreground mb-2">
-                      Atribut Terdeteksi
-                    </p>
-                    <div className="space-y-1.5">
-                      {previewAttributes.map((attr, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center justify-between gap-2"
-                        >
-                          <span className="capitalize text-sm truncate">
-                            {attr.attribute}
-                          </span>
-                          <span
-                            className={cn(
-                              'text-xs font-semibold shrink-0 tabular-nums',
-                              attr.confidence > 0.8
-                                ? 'text-green-600'
-                                : 'text-yellow-600'
-                            )}
-                          >
-                            {Math.round(attr.confidence * 100)}%
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+
 
                 {latestLog.notes && (
                   <div className="rounded-base border-2 border-border p-3 overflow-hidden">
