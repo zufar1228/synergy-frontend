@@ -67,6 +67,7 @@ export function LoginForm() {
           {/* Tombol Oauth */}
           <Button
             type="button"
+            variant="neutral"
             onClick={handleGoogleLogin}
             disabled={isGoogleLoading}
           >
@@ -94,9 +95,9 @@ export function LoginForm() {
           {/* Separator */}
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
+              <span className="w-full border-t-2 border-border" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
+            <div className="relative flex justify-center text-xs uppercase font-semibold">
               <span className="bg-background px-2 text-muted-foreground">
                 Atau lanjutkan dengan
               </span>
@@ -118,13 +119,19 @@ export function LoginForm() {
                 id="email"
                 name="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder="example@email.com"
                 required
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required />
+              <Input 
+                id="password" 
+                name="password" 
+                type="password" 
+                placeholder="••••••••"
+                required 
+              />
             </div>
             <Button type="submit" className="w-full" disabled={isFormLoading}>
               {isFormLoading ? (

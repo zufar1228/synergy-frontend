@@ -65,16 +65,16 @@ export default async function LoginPage({
             <ContainerTextFlip
               words={['Synergy IoT', 'Sistem Monitoring IoT Gudang Anda']}
               interval={5000}
-              className="text-base sm:text-lg md:text-xl font-heading font-bold px-4 py-2 border-2 border-border shadow-sm rounded-base bg-secondary [font-family:var(--font-space-grotesk)]"
+              className="text-base sm:text-lg md:text-xl font-heading font-bold px-4 py-2 border-2 border-border shadow-shadow rounded-base bg-secondary [font-family:var(--font-space-grotesk)]"
               textClassName="font-heading font-bold [font-family:var(--font-space-grotesk)]"
             />
           </div>
         </div>
         <LoginForm />
         {message && (
-          <p className="text-sm text-center p-2 bg-red-100 text-red-600 rounded-md">
+          <div className="mt-2 text-sm text-center p-3 bg-danger text-danger-foreground border-2 border-border rounded-base font-bold shadow-shadow">
             {message}
-          </p>
+          </div>
         )}
       </div>
     </div>
