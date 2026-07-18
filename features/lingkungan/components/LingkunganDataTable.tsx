@@ -216,12 +216,12 @@ export const LingkunganDataTable = ({
                           })}
                         </span>
                         {isPredOnly && (
-                          <span className="text-[10px] text-green-600 dark:text-green-500 font-medium flex items-center gap-1 mt-0.5">
+                          <span className="text-xs text-green-600 dark:text-green-500 font-medium flex items-center gap-1 mt-0.5">
                             <TrendingUp className="h-3 w-3" /> Prediksi (Future)
                           </span>
                         )}
                         {!isPredOnly && p && (
-                          <span className="text-[10px] text-green-600 dark:text-green-500 font-medium flex items-center gap-1 mt-0.5">
+                          <span className="text-xs text-green-600 dark:text-green-500 font-medium flex items-center gap-1 mt-0.5">
                             <TrendingUp className="h-3 w-3" /> Ada Prediksi (15m
                             lalu)
                           </span>

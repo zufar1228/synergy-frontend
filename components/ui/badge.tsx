@@ -12,9 +12,9 @@ const badgeVariants = cva(
       variant: {
         default: "bg-main text-main-foreground",
         neutral: "bg-secondary-background text-foreground",
-        success: "bg-[#00ff00] text-black font-bold",
-        destructive: "bg-[#ff00ff] text-white font-bold",
-        warning: "bg-[#ffff00] text-black font-bold",
+        success: "bg-success text-success-foreground font-bold",
+        destructive: "bg-danger text-danger-foreground font-bold",
+        warning: "bg-warning text-warning-foreground font-bold",
       },
     },
     defaultVariants: {

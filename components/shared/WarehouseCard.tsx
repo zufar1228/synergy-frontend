@@ -68,7 +68,7 @@ const WarehouseCard = ({
         setTimeout(() => setClicked(false), 300);
       }}
       data-clicked={clicked}
-      className="border-2 border-border shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none transition-all h-full flex flex-col data-[clicked=true]:!translate-x-boxShadowX data-[clicked=true]:!translate-y-boxShadowY data-[clicked=true]:!shadow-none data-[clicked=true]:md:!translate-x-0 data-[clicked=true]:md:!translate-y-0 data-[clicked=true]:md:!shadow-shadow"
+      className="border-2 border-border shadow-shadow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_var(--shadow)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-spring h-full flex flex-col cursor-pointer"
     >
       <CardHeader>
         <div className="flex justify-between items-start">
@@ -113,4 +113,4 @@ const WarehouseCard = ({
   );
 };
 
-export default WarehouseCard; // Pastikan ada default export jika belum
+export default WarehouseCard;

@@ -93,11 +93,11 @@ export default async function MainAppLayout({
 
                 {/* Main Content Area */}
                 <SidebarInset>
-                  <main className="flex-1 relative bg-grid-pattern overflow-visible lg:overflow-hidden flex flex-col w-full">
+                  <main className="flex-1 relative bg-grid-pattern overflow-x-hidden lg:overflow-hidden flex flex-col w-full max-w-[100vw] lg:max-w-none">
                     <div className="fixed top-0 inset-x-0 z-50 lg:absolute">
                       <SiteHeader userRole={userRole} user={userData} />
                     </div>
-                    <div className="flex-1 overflow-visible pt-[72px] px-2.5 pb-4 md:pt-[88px] md:px-8 md:pb-8 w-full max-w-full lg:overflow-y-auto">
+                    <div className="flex-1 overflow-x-hidden pt-[72px] px-2.5 pb-4 md:pt-[88px] md:px-8 md:pb-8 w-full max-w-full lg:overflow-y-auto">
                       <div className="mx-auto max-w-full md:max-w-7xl relative z-10">
                         {children}
                       </div>

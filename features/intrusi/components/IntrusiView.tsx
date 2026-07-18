@@ -373,7 +373,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             <div className="text-xl sm:text-2xl font-bold">
               {Number(summary.total_events) || 0}
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
               {dateRangeLabel}
             </p>
           </CardContent>
@@ -390,7 +390,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             <div className="text-xl sm:text-2xl font-bold text-destructive">
               {Number(summary.alarm_events) || 0}
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
               {dateRangeLabel}
             </p>
           </CardContent>
@@ -407,7 +407,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             <div className="text-xl sm:text-2xl font-bold text-yellow-600">
               {Number(summary.impact_warnings) || 0}
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
               {dateRangeLabel}
             </p>
           </CardContent>
@@ -444,7 +444,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             >
               {Number(summary.unacknowledged) || 0}
             </div>
-            <p className="text-[10px] sm:text-xs mt-0.5 truncate">
+            <p className="text-xs mt-0.5 truncate">
               {timeSinceAlarm ? (
                 <span className="text-orange-500/80">
                   {timeSinceAlarm} lalu
@@ -477,7 +477,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             >
               {ackRate}%
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {summary.total_events - summary.unacknowledged}/
               {summary.total_events} ditinjau
             </p>

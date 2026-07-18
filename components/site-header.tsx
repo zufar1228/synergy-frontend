@@ -32,7 +32,7 @@ export function SiteHeader({
   userRole: string;
 }) {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 bg-secondary-background/80 backdrop-blur-sm px-4 lg:px-6 border-b-3 border-b-sidebar-border">
+    <header className="flex h-12 shrink-0 items-center gap-2 bg-secondary-background/60 backdrop-blur-md px-4 lg:px-6 border-b-3 border-b-sidebar-border">
       {/* Sidebar Trigger for Desktop */}
       <div className="hidden lg:flex">
         <SidebarTrigger className="-ml-1" suppressHydrationWarning />
@@ -61,6 +61,16 @@ export function SiteHeader({
         />
       </div>
 
+      {/* Breadcrumbs — desktop only */}
+      <div className="hidden md:flex items-center">
+        <Separator
+          orientation="vertical"
+          className="mx-2"
+          style={{ width: '2.5px', height: '24px' }}
+        />
+        <HeaderBreadcrumbs />
+      </div>
+
       <div className="ml-auto flex items-center gap-2">
         <ThemeToggle />
       </div>
@@ -70,7 +80,7 @@ export function SiteHeader({
 
 export function SiteHeaderSkeleton() {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 bg-secondary-background/80 backdrop-blur-sm px-4 lg:px-6 border-b-3 border-b-sidebar-border">
+    <header className="flex h-12 shrink-0 items-center gap-2 bg-secondary-background/60 backdrop-blur-md px-4 lg:px-6 border-b-3 border-b-sidebar-border">
       {/* Sidebar Trigger Placeholder */}
       <div className="hidden lg:flex">
         <Skeleton className="h-6 w-6 rounded" />
@@ -83,7 +93,7 @@ export function SiteHeaderSkeleton() {
 
       <Separator
         orientation="vertical"
-        className="mx-3 w-[3px] h-10 bg-gray-400"
+        className="mx-3 w-[3px] h-10 bg-muted-foreground/30"
       />
       <Skeleton className="h-4 w-16" />
 

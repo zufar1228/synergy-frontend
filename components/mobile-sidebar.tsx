@@ -54,7 +54,7 @@ export const MobileSidebar = ({
       </SheetTrigger>
       <SheetContent
         side="left"
-        className="p-0 flex flex-col w-72 bg-background/40 backdrop-blur-sm border-r border-foreground/10"
+        className="p-0 flex flex-col w-72 bg-secondary-background/50 backdrop-blur-md border-r-2 border-border"
         suppressHydrationWarning
       >
         <SheetHeader className="sr-only">

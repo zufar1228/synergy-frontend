@@ -38,7 +38,7 @@ export default function CalibrationPage() {
           </p>
           <Badge
             variant={sseConnected ? 'success' : 'neutral'}
-            className="text-[10px] h-5"
+            className="text-xs h-5"
           >
             {sseConnected ? '● Live' : '○ Polling'}
           </Badge>

@@ -534,7 +534,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             <div className="text-xl sm:text-2xl font-bold">
               {summary.total_detections}
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
               {dateRangeLabel}
             </p>
           </CardContent>
@@ -562,7 +562,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             >
               {avgConfidence !== null ? `${avgConfidence}%` : '-'}
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 truncate">
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
               YOLOv8 Detection
             </p>
           </CardContent>
@@ -598,7 +598,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             >
               {summary.unacknowledged_alerts}
             </div>
-            <p className="text-[10px] sm:text-xs mt-0.5 truncate">
+            <p className="text-xs mt-0.5 truncate">
               {mounted && timeSinceDetection ? (
                 <span className="text-orange-500/80">
                   {timeSinceDetection} lalu
@@ -630,7 +630,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             >
               {ackRate}%
             </div>
-            <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {summary.total_detections - summary.unacknowledged_alerts}/
               {summary.total_detections} ditinjau
             </p>

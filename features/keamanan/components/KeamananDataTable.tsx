@@ -450,7 +450,7 @@ const DetectionCard = ({
   return (
     <Card
       className={cn(
-        'overflow-hidden transition-all hover:shadow-md group',
+        'overflow-hidden border-2 border-border shadow-shadow transition-spring hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_var(--shadow)] active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer group',
         isNew && 'animate-row-highlight',
         log.status === 'unacknowledged' &&
           'ring-2 ring-red-400/50 dark:ring-red-500/30'

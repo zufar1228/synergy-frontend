@@ -85,7 +85,7 @@ const AreaCard = ({
           );
         })
       ) : (
-        <p className="text-sm text-gray-500 italic">Tidak ada sistem aktif.</p>
+        <p className="text-sm text-muted-foreground italic">Tidak ada sistem aktif.</p>
       )}
     </CardContent>
   </Card>
@@ -182,10 +182,10 @@ export default function DashboardPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
         <div className="text-center">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
+          <h2 className="text-2xl font-semibold text-foreground mb-2">
             Terjadi Kesalahan
           </h2>
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             {error.message || 'Gagal memuat data dashboard.'}
           </p>
           <Button variant="neutral" onClick={() => setSelectedWarehouse('all')}>
@@ -211,10 +211,10 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.warehouses && data.warehouses.length > 0 ? (
             data.warehouses.map((warehouse: any) => (
-              <div
+              <button
                 key={warehouse.id}
                 onClick={() => setSelectedWarehouse(warehouse.id)}
-                className="cursor-pointer"
+                className="cursor-pointer w-full text-left"
               >
                 <WarehouseCard
                   id={warehouse.id}
@@ -228,11 +228,11 @@ export default function DashboardPage() {
                     parseInt(warehouse.onlineDeviceCount, 10) || 0
                   }
                 />
-              </div>
+              </button>
             ))
           ) : (
             <div className="col-span-full text-center py-8">
-              <p className="text-gray-500">Tidak ada gudang yang tersedia.</p>
+              <p className="text-muted-foreground">Tidak ada gudang yang tersedia.</p>
             </div>
           )}
         </div>
