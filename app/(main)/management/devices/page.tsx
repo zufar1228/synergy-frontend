@@ -11,6 +11,8 @@
 
 import { cookies } from "next/headers";
 import { getDevices, Device } from "@/lib/api";
+import { EmptyState } from '@/components/shared/EmptyState';
+import { Cpu } from 'lucide-react';
 import {
   AddDeviceButton,
   DeviceActionButtons,
@@ -51,54 +53,63 @@ export default async function ManageDevicesPage() {
         <h1 className="text-3xl font-bold">Manajemen Perangkat</h1>
         <AddDeviceButton />
       </div>
-      <div className="rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nama Perangkat</TableHead>
-              <TableHead>Tipe Sistem</TableHead>
-              <TableHead>Area</TableHead>
-              <TableHead>Gudang</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {devices.map((device) => (
-              <TableRow key={device.id}>
-                <TableCell className="font-medium">
-                  {/* --- PERUBAHAN DI SINI --- */}
-                  <div className="flex items-center gap-2">
-                    <span>{device.name}</span>
-                    <CopyButton textToCopy={device.id} />
-                  </div>
-                </TableCell>
-                <TableCell>{device.system_type}</TableCell>
-                <TableCell>
-                  {/* --- PERUBAHAN DI SINI --- */}
-                  {device.area && (
-                    <div className="flex items-center gap-2">
-                      <span>{device.area.name}</span>
-                      <CopyButton textToCopy={device.area.id} />
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {/* --- PERUBAHAN DI SINI --- */}
-                  {device.area?.warehouse && (
-                    <div className="flex items-center gap-2">
-                      <span>{device.area.warehouse.name}</span>
-                      <CopyButton textToCopy={device.area.warehouse.id} />
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <DeviceActionButtons device={device} />
-                </TableCell>
+      {devices.length === 0 ? (
+        <EmptyState
+          icon={<Cpu className="h-8 w-8" />}
+          title="Belum Ada Perangkat"
+          description="Daftarkan perangkat IoT pertama Anda untuk mulai memonitor gudang."
+          action={<AddDeviceButton />}
+        />
+      ) : (
+        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nama Perangkat</TableHead>
+                <TableHead>Tipe Sistem</TableHead>
+                <TableHead>Area</TableHead>
+                <TableHead>Gudang</TableHead>
+                <TableHead className="text-right">Aksi</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {devices.map((device) => (
+                <TableRow key={device.id}>
+                  <TableCell className="font-medium">
+                    {/* --- PERUBAHAN DI SINI --- */}
+                    <div className="flex items-center gap-2">
+                      <span>{device.name}</span>
+                      <CopyButton textToCopy={device.id} />
+                    </div>
+                  </TableCell>
+                  <TableCell>{device.system_type}</TableCell>
+                  <TableCell>
+                    {/* --- PERUBAHAN DI SINI --- */}
+                    {device.area && (
+                      <div className="flex items-center gap-2">
+                        <span>{device.area.name}</span>
+                        <CopyButton textToCopy={device.area.id} />
+                      </div>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {/* --- PERUBAHAN DI SINI --- */}
+                    {device.area?.warehouse && (
+                      <div className="flex items-center gap-2">
+                        <span>{device.area.warehouse.name}</span>
+                        <CopyButton textToCopy={device.area.warehouse.id} />
+                      </div>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    <DeviceActionButtons device={device} />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
     </div>
   );
 }

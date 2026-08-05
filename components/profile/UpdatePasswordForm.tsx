@@ -73,7 +73,7 @@ export const UpdatePasswordForm = () => {
                 <FormItem>
                   <FormLabel>Password Baru</FormLabel>
                   <FormControl>
-                    <Input type="password" {...field} />
+                    <Input type="password" placeholder="Masukkan password baru" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

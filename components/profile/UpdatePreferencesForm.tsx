@@ -109,7 +109,7 @@ export const UpdatePreferencesForm = ({
                   control={form.control}
                   name={`preferences.${index}.is_enabled`}
                   render={({ field: switchField }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                    <FormItem className="flex flex-row items-center justify-between rounded-base border-2 border-border p-4">
                       <FormLabel className="text-sm">
                         {availableSystems[index].label}
                       </FormLabel>

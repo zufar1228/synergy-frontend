@@ -11,6 +11,8 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { EmptyState } from '@/components/shared/EmptyState';
+import { LayoutGrid } from 'lucide-react';
 import { getAreas, Area } from "@/lib/api";
 import {
   AddAreaButton,
@@ -47,32 +49,41 @@ export default async function ManageAreasPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-4">Manajemen Area</h1>
-      <div className="flex justify-start mb-6">
+      <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-4 mb-6">
+        <h1 className="text-3xl font-bold">Manajemen Area</h1>
         <AddAreaButton />
       </div>
-      <div className="rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nama Area</TableHead>
-              <TableHead>Gudang Induk</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {areas.map((area) => (
-              <TableRow key={area.id}>
-                <TableCell className="font-medium">{area.name}</TableCell>
-                <TableCell>{area.warehouse?.name || "N/A"}</TableCell>
-                <TableCell className="text-right">
-                  <AreaActionButtons area={area} />
-                </TableCell>
+      {areas.length === 0 ? (
+        <EmptyState
+          icon={<LayoutGrid className="h-8 w-8" />}
+          title="Belum Ada Area"
+          description="Tambahkan area pertama untuk mulai mengorganisir perangkat IoT di gudang Anda."
+          action={<AddAreaButton />}
+        />
+      ) : (
+        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nama Area</TableHead>
+                <TableHead>Gudang Induk</TableHead>
+                <TableHead className="text-right">Aksi</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {areas.map((area) => (
+                <TableRow key={area.id}>
+                  <TableCell className="font-medium">{area.name}</TableCell>
+                  <TableCell>{area.warehouse?.name || "N/A"}</TableCell>
+                  <TableCell className="text-right">
+                    <AreaActionButtons area={area} />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
     </div>
   );
 }

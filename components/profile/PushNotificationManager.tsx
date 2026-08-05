@@ -122,13 +122,9 @@ export const PushNotificationManager = () => {
       </CardHeader>
       <CardContent>
         {isSubscribed ? (
-          <Button
-            variant="neutral"
-            className="w-full text-green-600 border-green-200 bg-green-50 dark:bg-green-950 dark:border-green-800"
-            disabled
-          >
-            <Bell className="mr-2 h-4 w-4" /> Notifikasi Aktif di Perangkat Ini
-          </Button>
+          <div className="flex items-center justify-center gap-2 w-full rounded-base border-2 border-border bg-secondary-background p-3 text-sm font-bold text-green-600 dark:text-green-400">
+            <Bell className="h-4 w-4" /> Notifikasi Aktif di Perangkat Ini
+          </div>
         ) : (
           <Button onClick={subscribeUser} disabled={loading} className="w-full">
             {loading ? (

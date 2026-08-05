@@ -11,6 +11,8 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { EmptyState } from '@/components/shared/EmptyState';
+import { Building2 } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -52,28 +54,37 @@ export default async function ManageWarehousesPage() {
         <AddWarehouseButton />
       </div>
 
-      <div className="rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nama</TableHead>
-              <TableHead>Lokasi</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {warehouses.map((warehouse) => (
-              <TableRow key={warehouse.id}>
-                <TableCell className="font-medium">{warehouse.name}</TableCell>
-                <TableCell>{warehouse.location || "N/A"}</TableCell>
-                <TableCell className="text-right">
-                  <WarehouseActionButtons warehouse={warehouse} />
-                </TableCell>
+      {warehouses.length === 0 ? (
+        <EmptyState
+          icon={<Building2 className="h-8 w-8" />}
+          title="Belum Ada Gudang"
+          description="Mulai dengan menambahkan gudang pertama Anda untuk mengelola area dan perangkat IoT."
+          action={<AddWarehouseButton />}
+        />
+      ) : (
+        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nama</TableHead>
+                <TableHead>Lokasi</TableHead>
+                <TableHead className="text-right">Aksi</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {warehouses.map((warehouse) => (
+                <TableRow key={warehouse.id}>
+                  <TableCell className="font-medium">{warehouse.name}</TableCell>
+                  <TableCell>{warehouse.location || "N/A"}</TableCell>
+                  <TableCell className="text-right">
+                    <WarehouseActionButtons warehouse={warehouse} />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
     </div>
   );
 }

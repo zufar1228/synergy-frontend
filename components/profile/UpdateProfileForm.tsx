@@ -77,7 +77,7 @@ export const UpdateProfileForm = ({ profile }: { profile: Profile }) => {
                 <FormItem>
                   <FormLabel>Username</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input placeholder="Masukkan username" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

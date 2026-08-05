@@ -30,6 +30,8 @@ import { cache } from "react";
 import { Separator } from "@/components/ui/separator";
 import TelegramManager from "@/components/telegram/TelegramManager";
 import { DEMO_USERS } from "@/lib/demo/mock-data";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { Users } from "lucide-react";
 
 const getCachedUsers = cache(async (token: string) => {
   return await getUsers(token);
@@ -58,54 +60,60 @@ export default async function ManageUsersPage() {
         <h1 className="text-3xl font-bold">Manajemen Pengguna</h1>
         <InviteUserButton />
       </div>
-      <div className="rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Email</TableHead>
-              <TableHead>Peran</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Terakhir Login</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {users.map((user) => {
-              // Cek status berdasarkan kolom 'banned_until' dari Supabase
-              const isInactive =
-                user.banned_until && new Date(user.banned_until) > new Date();
-              return (
-                <TableRow key={user.id}>
-                  <TableCell className="font-medium">{user.email}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={user.role === "admin" ? "default" : "neutral"}
-                    >
-                      {user.role}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={isInactive ? "neutral" : "default"}
-                      className={!isInactive ? "bg-green-600" : ""}
-                    >
-                      {isInactive ? "Nonaktif" : "Aktif"}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {user.last_sign_in_at
-                      ? format(new Date(user.last_sign_in_at), "dd MMM yyyy")
-                      : "Belum Pernah"}
-                  </TableCell>
-                  <TableCell>
-                    <UserActionButtons user={user} />
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
+
+      {users.length === 0 ? (
+        <EmptyState
+          icon={<Users className="h-8 w-8" />}
+          title="Belum Ada Pengguna"
+          description="Undang pengguna pertama untuk mulai mengelola tim Anda."
+          action={<InviteUserButton />}
+        />
+      ) : (
+        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Email</TableHead>
+                <TableHead>Peran</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Terakhir Login</TableHead>
+                <TableHead className="text-right">Aksi</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {users.map((user) => {
+                const isInactive =
+                  user.banned_until && new Date(user.banned_until) > new Date();
+                return (
+                  <TableRow key={user.id}>
+                    <TableCell className="font-medium">{user.email}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={user.role === "admin" ? "default" : "neutral"}
+                      >
+                        {user.role}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={isInactive ? "neutral" : "success"}>
+                        {isInactive ? "Nonaktif" : "Aktif"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {user.last_sign_in_at
+                        ? format(new Date(user.last_sign_in_at), "dd MMM yyyy")
+                        : "Belum Pernah"}
+                    </TableCell>
+                    <TableCell>
+                      <UserActionButtons user={user} />
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       {/* Separator */}
       <Separator className="my-8" />

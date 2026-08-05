@@ -23,6 +23,7 @@ import { UpdatePasswordForm } from "@/components/profile/UpdatePasswordForm";
 import { UpdatePreferencesForm } from "@/components/profile/UpdatePreferencesForm";
 import { PushNotificationManager } from "@/components/profile/PushNotificationManager";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -93,7 +94,21 @@ export default function ProfilePage() {
   }
 
   if (error) {
-    return <p className="text-red-500">{error}</p>;
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">Profil Saya</h1>
+        <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-base border-2 border-border bg-red-100 dark:bg-red-950 shadow-shadow">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z" />
+            </svg>
+          </div>
+          <p className="text-lg font-bold mb-2">Gagal Memuat Profil</p>
+          <p className="text-sm text-muted-foreground mb-6">{error}</p>
+          <Button onClick={() => window.location.reload()}>Coba Lagi</Button>
+        </div>
+      </div>
+    );
   }
 
   return (
