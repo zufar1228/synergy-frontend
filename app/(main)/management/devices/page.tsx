@@ -100,7 +100,7 @@ export default async function ManageDevicesPage() {
                       </div>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-right whitespace-nowrap">
                     <DeviceActionButtons device={device} />
                   </TableCell>
                 </TableRow>

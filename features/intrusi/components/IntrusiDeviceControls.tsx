@@ -426,7 +426,7 @@ export const IntrusiDeviceControls = ({
                   <p
                     className={cn(
                       'font-semibold',
-                      isArmed ? 'text-red-600' : ''
+                      isArmed ? 'text-red-600 dark:text-red-400' : ''
                     )}
                   >
                     {isArmed ? 'Aktif' : 'Nonaktif'}
@@ -446,7 +446,7 @@ export const IntrusiDeviceControls = ({
                   <p
                     className={cn(
                       'font-semibold',
-                      !isDoorClosed ? 'text-orange-600' : ''
+                      !isDoorClosed ? 'text-orange-600 dark:text-orange-400' : ''
                     )}
                   >
                     {isDoorClosed ? 'TERTUTUP' : 'TERBUKA'}
@@ -467,9 +467,9 @@ export const IntrusiDeviceControls = ({
                     className={cn(
                       'font-semibold',
                       isSirenActive
-                        ? 'text-red-600'
+                        ? 'text-red-600 dark:text-red-400'
                         : isSirenCooldown
-                          ? 'text-yellow-600'
+                          ? 'text-yellow-600 dark:text-yellow-400'
                           : ''
                     )}
                   >
@@ -495,8 +495,8 @@ export const IntrusiDeviceControls = ({
                     className={cn(
                       'font-semibold truncate',
                       powerSource === 'BATTERY'
-                        ? 'text-yellow-600'
-                        : 'text-green-600'
+                        ? 'text-yellow-600 dark:text-yellow-400'
+                        : 'text-green-600 dark:text-green-400'
                     )}
                   >
                     {powerSource === 'MAINS'

@@ -30,8 +30,6 @@ export function SessionRefresh() {
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT") {
         router.push("/login?message=Sesi%20berakhir.%20Silakan%20login%20kembali.");
-      } else if (event === "TOKEN_REFRESHED") {
-        console.log("[SessionRefresh] Token refreshed successfully");
       } else if (event === "USER_UPDATED") {
         router.refresh();
       }

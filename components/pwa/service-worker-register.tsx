@@ -55,14 +55,12 @@ export function ServiceWorkerRegister() {
               installingWorker.state === "installed" &&
               navigator.serviceWorker.controller
             ) {
-              console.info(
-                "[PWA] New content available; will be used when all tabs are closed."
-              );
+              // updated content
             }
           });
         });
       } catch (error) {
-        console.warn("[PWA] Service worker registration failed:", error);
+        // error handled
       }
     };
 

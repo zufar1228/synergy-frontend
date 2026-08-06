@@ -204,7 +204,6 @@ export function getDemoResponse(path: string, method: string = 'GET'): any | nul
   }
 
   // Fallback — no match
-  console.warn(`[Demo Mode] No mock data for: ${method} ${path}`);
   return null;
 }
 

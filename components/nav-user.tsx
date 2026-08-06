@@ -121,7 +121,6 @@ export function NavUser({ user }: NavUserProps) {
         // If image doesn't load within 5 seconds, assume it's failed
         setImageLoading(false);
         setImageError(true);
-        console.log('Avatar image load timeout:', user.avatar);
       }, 5000);
 
       img.onload = () => {
@@ -133,7 +132,6 @@ export function NavUser({ user }: NavUserProps) {
         clearTimeout(timeout);
         setImageLoading(false);
         setImageError(true);
-        console.log('Avatar image failed to load:', user.avatar);
       };
       img.src = user.avatar;
     } else {

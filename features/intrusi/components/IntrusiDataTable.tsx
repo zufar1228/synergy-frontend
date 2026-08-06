@@ -892,7 +892,7 @@ export function IntrusiDataTable({
       </div>
 
       {/* Table */}
-      <div ref={tableContainerRef}>
+      <div ref={tableContainerRef} className="overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

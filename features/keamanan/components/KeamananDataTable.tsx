@@ -703,7 +703,7 @@ export function KeamananDataTable({
 
       {/* ====== TABLE VIEW ====== */}
       {viewMode === 'table' && (
-        <div className="rounded-base overflow-visible -mx-2 px-2 pb-2 mb-2 pr-2">
+        <div className="rounded-base overflow-x-auto -mx-2 px-2 pb-2 mb-2 pr-2">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (

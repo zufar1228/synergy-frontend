@@ -56,7 +56,7 @@ export const WarehouseSummaryStats = ({ details }: { details: any }) => {
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="relative">
-                  <Wifi className="h-4 w-4 sm:h-5 sm:w-5 text-green-600" />
+                  <Wifi className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 dark:text-green-400" />
                   <span className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-green-500" />
                 </div>
                 <span className="text-xl sm:text-2xl font-bold">
@@ -66,7 +66,7 @@ export const WarehouseSummaryStats = ({ details }: { details: any }) => {
               </div>
               <div className="h-6 sm:h-8 w-0.5 bg-border" />
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <WifiOff className="h-4 w-4 sm:h-5 sm:w-5 text-red-600" />
+                <WifiOff className="h-4 w-4 sm:h-5 sm:w-5 text-red-600 dark:text-red-400" />
                 <span className="text-xl sm:text-2xl font-bold">
                   {offlineCount}
                 </span>

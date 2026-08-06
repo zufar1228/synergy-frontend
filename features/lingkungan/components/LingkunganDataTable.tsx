@@ -150,7 +150,7 @@ export const LingkunganDataTable = ({
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-base font-medium">Riwayat Data Lingkungan</h3>
       </div>
-      <div className="overflow-visible pb-2 mb-2 pr-2">
+      <div className="overflow-x-auto pb-2 mb-2 pr-2">
         <Table>
           <TableHeader>
             <TableRow>

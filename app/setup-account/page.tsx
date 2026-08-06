@@ -155,6 +155,7 @@ export default function SetupAccountPage() {
                         <Input
                           type="password"
                           placeholder="••••••••"
+                          aria-label="Password Baru"
                           {...field}
                         />
                       </FormControl>

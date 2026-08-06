@@ -387,7 +387,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             <ShieldAlert className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-destructive" />
           </CardHeader>
           <CardContent className="px-3 sm:px-6 pb-3 sm:pb-6">
-            <div className="text-xl sm:text-2xl font-bold text-destructive">
+            <div className="text-xl sm:text-2xl font-bold text-destructive dark:text-red-400">
               {Number(summary.alarm_events) || 0}
             </div>
             <p className="text-xs text-muted-foreground mt-0.5 truncate">
@@ -404,7 +404,7 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
             <AlertTriangle className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-500" />
           </CardHeader>
           <CardContent className="px-3 sm:px-6 pb-3 sm:pb-6">
-            <div className="text-xl sm:text-2xl font-bold text-yellow-600">
+            <div className="text-xl sm:text-2xl font-bold text-yellow-600 dark:text-yellow-400">
               {Number(summary.impact_warnings) || 0}
             </div>
             <p className="text-xs text-muted-foreground mt-0.5 truncate">
@@ -438,8 +438,8 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
               className={cn(
                 'text-xl sm:text-2xl font-bold',
                 summary.unacknowledged > 0
-                  ? 'text-orange-600'
-                  : 'text-green-600'
+                  ? 'text-orange-600 dark:text-orange-400'
+                  : 'text-green-600 dark:text-green-400'
               )}
             >
               {Number(summary.unacknowledged) || 0}
@@ -469,10 +469,10 @@ export const IntrusiView = ({ initialData }: { initialData: any }) => {
               className={cn(
                 'text-xl sm:text-2xl font-bold',
                 ackRate >= 80
-                  ? 'text-green-600'
+                  ? 'text-green-600 dark:text-green-400'
                   : ackRate >= 50
-                    ? 'text-yellow-600'
-                    : 'text-red-600'
+                    ? 'text-yellow-600 dark:text-yellow-400'
+                    : 'text-red-600 dark:text-red-400'
               )}
             >
               {ackRate}%

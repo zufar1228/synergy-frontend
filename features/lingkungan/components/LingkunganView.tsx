@@ -208,15 +208,6 @@ export const LingkunganView = ({ initialData }: { initialData: any }) => {
         // backend returns { data: { actual: [...], predictions: [...] } }
         let { actual = [], predictions = [] } = res.data || {};
 
-        console.log('[LingkunganView] Chart data received:', {
-          actualCount: actual.length,
-          predictCount: predictions.length,
-          firstActual: actual[0]?.timestamp,
-          lastActual: actual[actual.length - 1]?.timestamp,
-          firstPred: predictions[0]?.timestamp,
-          lastPred: predictions[predictions.length - 1]?.timestamp
-        });
-
         // ensure chronological order regardless of backend
         const sortByTime = (arr: any[]) =>
           arr
@@ -253,13 +244,6 @@ export const LingkunganView = ({ initialData }: { initialData: any }) => {
 
         const chartsActual = actual.map(toPoint).slice(-120);
         const chartsPred = predictions.map(toPred).slice(-120);
-
-        console.log('[LingkunganView] After sort+slice:', {
-          chartActualCount: chartsActual.length,
-          chartPredCount: chartsPred.length,
-          firstChartActual: chartsActual[0]?.timestamp,
-          lastChartActual: chartsActual[chartsActual.length - 1]?.timestamp
-        });
 
         setChartActual(chartsActual);
         setChartPredictions(chartsPred);

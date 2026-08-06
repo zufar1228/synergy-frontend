@@ -238,6 +238,7 @@ export const TelegramManager = () => {
                 size="sm"
                 onClick={() => refreshMembers()}
                 disabled={loading}
+                aria-label="Muat ulang status"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -353,6 +354,7 @@ export const TelegramManager = () => {
                             )
                           }
                           disabled={kickingUserId === member.user_id}
+                          aria-label={`Keluarkan ${member.first_name || "User"}`}
                         >
                           {kickingUserId === member.user_id ? (
                             <Loader2 className="h-4 w-4 animate-spin" />

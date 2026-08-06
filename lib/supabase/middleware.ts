@@ -104,7 +104,6 @@ export async function updateSession(request: NextRequest) {
       };
       // Cek role dari app_metadata terlebih dahulu, fallback ke root level, lalu default 'user'
       const userRole = jwt.app_metadata?.role || jwt.role || 'user';
-      console.log('[Middleware] Path:', requestedPath, 'Role:', userRole);
 
       // Jika pengguna mencoba mengakses halaman manajemen tapi bukan admin
       if (

@@ -74,7 +74,7 @@ export default async function ManageAreasPage() {
                 <TableRow key={area.id}>
                   <TableCell className="font-medium">{area.name}</TableCell>
                   <TableCell>{area.warehouse?.name || "N/A"}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right whitespace-nowrap">
                     <AreaActionButtons area={area} />
                   </TableCell>
                 </TableRow>

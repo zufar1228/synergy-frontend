@@ -103,7 +103,7 @@ export default async function ManageUsersPage() {
                         ? format(new Date(user.last_sign_in_at), "dd MMM yyyy")
                         : "Belum Pernah"}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="text-right whitespace-nowrap">
                       <UserActionButtons user={user} />
                     </TableCell>
                   </TableRow>

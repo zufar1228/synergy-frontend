@@ -102,12 +102,6 @@ export const LingkunganChart = ({
 
   // Build chart data from logs if realtime data is empty
   const chartData = useMemo(() => {
-    console.log('[LingkunganChart] Building chart data:', {
-      actualDataCount: actualData.length,
-      predictionDataCount: predictionData.length,
-      logsCount: logs.length
-    });
-
     if (actualData.length > 0) {
       // Merge actual and prediction data by full timestamp to avoid HH:mm collisions.
       const merged: Record<string, any> = {};
@@ -135,10 +129,6 @@ export const LingkunganChart = ({
           new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
       );
 
-      console.log(
-        '[LingkunganChart] Using actualData, merged count:',
-        sorted.length
-      );
       return sorted;
     }
 
@@ -149,8 +139,6 @@ export const LingkunganChart = ({
           new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
       )
       .slice(-120);
-
-    console.log('[LingkunganChart] Using logs fallback, count:', sorted.length);
 
     return sorted.map((log) => ({
       timestamp: log.timestamp,

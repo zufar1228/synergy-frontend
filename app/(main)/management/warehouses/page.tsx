@@ -75,7 +75,7 @@ export default async function ManageWarehousesPage() {
                 <TableRow key={warehouse.id}>
                   <TableCell className="font-medium">{warehouse.name}</TableCell>
                   <TableCell>{warehouse.location || "N/A"}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right whitespace-nowrap">
                     <WarehouseActionButtons warehouse={warehouse} />
                   </TableCell>
                 </TableRow>

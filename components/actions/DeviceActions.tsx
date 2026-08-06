@@ -108,6 +108,7 @@ const CredentialsDisplay = ({
             variant="default"
             size="icon"
             onClick={() => copyToClipboard(credentials.username, 'Username')}
+            aria-label="Salin Username"
           >
             <Copy className="h-4 w-4" />
           </Button>
@@ -122,6 +123,7 @@ const CredentialsDisplay = ({
             variant="default"
             size="icon"
             onClick={() => copyToClipboard(credentials.password, 'Password')}
+            aria-label="Salin Password"
           >
             <Copy className="h-4 w-4" />
           </Button>
@@ -392,7 +394,7 @@ export const AddDeviceButton = () => {
           <PlusCircle className="mr-2 h-4 w-4" /> Tambah Perangkat
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-[95vw] sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             {!newCredentials
@@ -442,7 +444,7 @@ const EditDeviceButton = ({ device }: { device: Device }) => {
           Edit
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-[95vw] sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Perangkat</DialogTitle>
         </DialogHeader>
