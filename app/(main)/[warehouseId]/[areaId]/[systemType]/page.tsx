@@ -18,6 +18,7 @@ import { KeamananView } from '@/features/keamanan/components/KeamananView';
 import { IntrusiView } from '@/features/intrusi/components/IntrusiView';
 import { LingkunganView } from '@/features/lingkungan/components/LingkunganView';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 // Komponen Halaman Server yang bertindak sebagai dispatcher
 export default async function AnalyticsPage({
@@ -81,19 +82,18 @@ export default async function AnalyticsPage({
   if (!data) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/50 mb-4">
+        <div className="flex h-16 w-16 items-center justify-center rounded-base border-2 border-border bg-secondary-background mb-4">
           <AlertTriangle className="h-8 w-8 text-red-500" />
         </div>
         <h2 className="text-lg font-heading mb-1">Gagal Memuat Data</h2>
         <p className="text-muted-foreground text-sm max-w-xs mb-4">
           Terjadi kesalahan saat mengambil data analitik. Silakan coba lagi.
         </p>
-        <a
-          href={`/${awaitedParams.warehouseId}/${areaId}/${systemType}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-main hover:underline"
-        >
-          <RefreshCw className="h-4 w-4" /> Muat Ulang
-        </a>
+        <Button asChild variant="neutral">
+          <a href={`/${awaitedParams.warehouseId}/${areaId}/${systemType}`}>
+            <RefreshCw className="h-4 w-4 mr-2" /> Muat Ulang
+          </a>
+        </Button>
       </div>
     );
   }
@@ -109,7 +109,7 @@ export default async function AnalyticsPage({
       default:
         return (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted mb-4">
+            <div className="flex h-16 w-16 items-center justify-center rounded-base border-2 border-border bg-secondary-background mb-4">
               <AlertTriangle className="h-8 w-8 text-muted-foreground" />
             </div>
             <h2 className="text-lg font-heading mb-1">

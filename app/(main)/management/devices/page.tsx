@@ -61,7 +61,6 @@ export default async function ManageDevicesPage() {
           action={<AddDeviceButton />}
         />
       ) : (
-        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -108,7 +107,6 @@ export default async function ManageDevicesPage() {
               ))}
             </TableBody>
           </Table>
-        </div>
       )}
     </div>
   );

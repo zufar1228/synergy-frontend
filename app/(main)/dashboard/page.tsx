@@ -28,7 +28,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { WarehouseSummaryStats } from '@/components/dashboard/WarehouseSummaryStats';
-import { Wifi, WifiOff, TriangleAlert } from 'lucide-react'; // <-- Import ikon baru
+import { Wifi, WifiOff, TriangleAlert, Building } from 'lucide-react'; // <-- Import ikon baru
+import { EmptyState } from '@/components/shared/EmptyState';
 
 // Komponen kartu Area (DIPERBARUI SECARA SIGNIFIKAN)
 const AreaCard = ({
@@ -180,18 +181,20 @@ export default function DashboardPage() {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
-        <div className="text-center">
-          <h2 className="text-2xl font-semibold text-foreground mb-2">
-            Terjadi Kesalahan
-          </h2>
-          <p className="text-muted-foreground mb-4">
-            {error.message || 'Gagal memuat data dashboard.'}
-          </p>
-          <Button variant="neutral" onClick={() => setSelectedWarehouse('all')}>
-            Kembali ke Semua Gudang
-          </Button>
-        </div>
+      <div className="flex flex-col items-center justify-center min-h-[400px]">
+        <Card className="border-2 border-border shadow-shadow mx-auto max-w-md w-full">
+          <CardContent className="flex flex-col items-center justify-center p-6 text-center pt-6">
+            <h2 className="text-2xl font-bold text-foreground mb-2">
+              Terjadi Kesalahan
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              {error.message || 'Gagal memuat data dashboard.'}
+            </p>
+            <Button variant="neutral" onClick={() => setSelectedWarehouse('all')}>
+              Kembali ke Semua Gudang
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -231,8 +234,12 @@ export default function DashboardPage() {
               </button>
             ))
           ) : (
-            <div className="col-span-full text-center py-8">
-              <p className="text-muted-foreground">Tidak ada gudang yang tersedia.</p>
+            <div className="col-span-full">
+              <EmptyState
+                icon={<Building className="h-8 w-8" />}
+                title="Belum Ada Gudang"
+                description="Tidak ada gudang yang tersedia saat ini."
+              />
             </div>
           )}
         </div>

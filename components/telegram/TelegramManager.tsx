@@ -144,11 +144,11 @@ export const TelegramManager = () => {
   const getStatusBadge = (status: TelegramSubscriber["status"]) => {
     switch (status) {
       case "active":
-        return <Badge className="bg-green-600 hover:bg-green-700">Aktif</Badge>;
+        return <Badge variant="success">Aktif</Badge>;
       case "left":
         return <Badge variant="neutral">Keluar</Badge>;
       case "kicked":
-        return <Badge className="bg-red-600 hover:bg-red-700 text-white">Dikeluarkan</Badge>;
+        return <Badge variant="destructive">Dikeluarkan</Badge>;
       default:
         return <Badge variant="neutral">{status}</Badge>;
     }
@@ -186,7 +186,7 @@ export const TelegramManager = () => {
               </Button>
             ) : (
               <div className="space-y-3">
-                <div className="flex items-center gap-2 p-3 bg-muted rounded-lg border font-mono text-sm break-all">
+                <div className="flex items-center gap-2 p-3 bg-muted rounded-base border-2 border-border font-mono text-sm break-all">
                   <span className="truncate flex-1">{inviteLink}</span>
                 </div>
                 <div className="flex gap-2">
@@ -228,7 +228,7 @@ export const TelegramManager = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 rounded-lg border border-green-200 dark:border-green-800">
+            <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 rounded-base border-2 border-border">
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-green-600 animate-pulse" />
                 <span className="font-medium">Bot Telegram Aktif</span>

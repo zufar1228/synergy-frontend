@@ -562,7 +562,7 @@ export const LingkunganView = ({ initialData }: { initialData: any }) => {
             </span>
             <div className="flex items-center gap-2">
               {isOffline ? (
-                <Badge variant="default" className="bg-red-500 text-white">
+                <Badge variant="destructive">
                   <WifiOff className="mr-1 h-3 w-3" /> Offline
                 </Badge>
               ) : (
@@ -570,10 +570,10 @@ export const LingkunganView = ({ initialData }: { initialData: any }) => {
                   variant="default"
                   className={cn(
                     envStatus === 'BAHAYA'
-                      ? 'bg-red-500 text-white'
+                      ? 'bg-destructive text-destructive-foreground'
                       : envStatus === 'WASPADA'
-                        ? 'bg-yellow-500 text-black'
-                        : 'bg-green-500 text-white'
+                        ? 'bg-amber-500 text-black'
+                        : 'bg-main text-main-foreground'
                   )}
                 >
                   <Activity className="mr-1 h-3 w-3" />
@@ -584,8 +584,8 @@ export const LingkunganView = ({ initialData }: { initialData: any }) => {
                 variant="neutral"
                 className={cn(
                   isManualMode
-                    ? 'border-orange-500 text-orange-600'
-                    : 'border-green-500 text-green-600'
+                    ? 'border-amber-600 text-amber-700 dark:text-amber-400'
+                    : 'border-main text-main'
                 )}
               >
                 {isManualMode ? (

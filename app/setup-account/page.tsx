@@ -117,7 +117,7 @@ export default function SetupAccountPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-dvh bg-gray-100">
+    <div className="flex items-center justify-center min-h-dvh bg-secondary-background">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Atur Akun Anda</CardTitle>
@@ -133,7 +133,11 @@ export default function SetupAccountPage() {
               <Skeleton className="h-10 w-full" />
             </div>
           )}
-          {error && <p className="text-red-500">{error}</p>}
+          {error && (
+            <div className="rounded-base border-2 border-destructive bg-destructive/10 p-4 text-destructive text-sm font-medium">
+              {error}
+            </div>
+          )}
 
           {!loading && !error && (
             <Form {...form}>

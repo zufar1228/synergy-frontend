@@ -26,7 +26,7 @@ export function DemoBanner() {
       </span>
       <button
         onClick={exitDemo}
-        className="inline-flex items-center gap-1 rounded-md bg-amber-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-amber-500/80 transition-colors"
+        className="inline-flex items-center gap-1 rounded-base bg-amber-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-amber-500/80 transition-colors"
       >
         Keluar Demo
         <X className="h-3 w-3" />

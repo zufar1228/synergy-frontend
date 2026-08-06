@@ -92,7 +92,7 @@ const CredentialsDisplay = ({
 
   return (
     <div className="space-y-4 pt-4">
-      <div className="p-4 bg-muted border border-border rounded-md text-muted-foreground">
+      <div className="p-4 bg-secondary-background border-2 border-border rounded-base text-muted-foreground">
         <p className="font-bold">Penting!</p>
         <p className="text-sm">
           Ini adalah satu-satunya saat Anda akan melihat password ini. Salin dan

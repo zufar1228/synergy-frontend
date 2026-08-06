@@ -62,7 +62,6 @@ export default async function ManageWarehousesPage() {
           action={<AddWarehouseButton />}
         />
       ) : (
-        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -83,7 +82,6 @@ export default async function ManageWarehousesPage() {
               ))}
             </TableBody>
           </Table>
-        </div>
       )}
     </div>
   );

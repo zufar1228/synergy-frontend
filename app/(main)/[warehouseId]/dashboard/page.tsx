@@ -12,8 +12,9 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { getWarehouseDetails } from '@/lib/api/warehouses';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MapPin } from 'lucide-react';
+import { MapPin, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 // Komponen Halaman
 export default async function WarehouseDashboardPage({
@@ -51,15 +52,26 @@ export default async function WarehouseDashboardPage({
   // Menangani state jika gudang tidak ditemukan
   if (!warehouse) {
     return (
-      <div className="text-center">
-        <h1 className="text-2xl font-bold">Gudang Tidak Ditemukan</h1>
-        <p className="text-gray-500">
-          Gudang dengan ID yang Anda cari tidak ada atau Anda tidak memiliki
-          akses.
-        </p>
-        <Link href="/dashboard" className="text-blue-600 mt-4 inline-block">
-          Kembali ke Dashboard
-        </Link>
+      <div className="flex justify-center mt-10">
+        <Card className="max-w-md w-full border-2 border-border shadow-shadow">
+          <CardHeader className="text-center pb-2">
+            <div className="mx-auto bg-destructive/10 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+              <AlertCircle className="w-6 h-6 text-destructive" />
+            </div>
+            <CardTitle className="text-2xl font-bold">Gudang Tidak Ditemukan</CardTitle>
+          </CardHeader>
+          <CardContent className="text-center space-y-6">
+            <p className="text-muted-foreground">
+              Gudang dengan ID yang Anda cari tidak ada atau Anda tidak memiliki
+              akses.
+            </p>
+            <Button asChild variant="neutral">
+              <Link href="/dashboard">
+                Kembali ke Dashboard
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -68,7 +80,7 @@ export default async function WarehouseDashboardPage({
     <div>
       <h1 className="text-3xl font-bold">{warehouse.name}</h1>
       {warehouse.location && (
-        <p className="text-lg text-gray-500 flex items-center gap-2 mb-8">
+        <p className="text-lg text-muted-foreground flex items-center gap-2 mb-8">
           <MapPin className="w-5 h-5" />
           {warehouse.location}
         </p>
@@ -90,7 +102,7 @@ export default async function WarehouseDashboardPage({
                     <Link
                       href={`/${warehouse.id}/${area.id}/${system.system_type}`}
                       key={system.system_type}
-                      className="flex justify-between p-2 rounded-md hover:bg-gray-100 transition-colors"
+                      className="flex justify-between p-2 rounded-base border-2 border-border hover:bg-secondary transition-colors"
                     >
                       <span className="capitalize">{system.system_type}</span>
                       <span className="font-bold">
@@ -99,7 +111,7 @@ export default async function WarehouseDashboardPage({
                     </Link>
                   ))
                 ) : (
-                  <p className="text-sm text-gray-500 italic">
+                  <p className="text-sm text-muted-foreground italic">
                     Tidak ada sistem aktif.
                   </p>
                 )}
@@ -108,9 +120,9 @@ export default async function WarehouseDashboardPage({
           ))}
         </div>
       ) : (
-        <div className="text-center mt-10 p-6 border rounded-lg">
+        <div className="text-center mt-10 p-6 rounded-base border-2 border-border shadow-shadow">
           <h3 className="text-xl font-semibold">Belum Ada Area</h3>
-          <p className="text-gray-500 mt-2">
+          <p className="text-muted-foreground mt-2">
             Tambahkan area baru untuk gudang ini di halaman management.
           </p>
         </div>

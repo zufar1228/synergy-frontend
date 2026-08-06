@@ -61,7 +61,6 @@ export default async function ManageAreasPage() {
           action={<AddAreaButton />}
         />
       ) : (
-        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -82,7 +81,6 @@ export default async function ManageAreasPage() {
               ))}
             </TableBody>
           </Table>
-        </div>
       )}
     </div>
   );

@@ -69,7 +69,6 @@ export default async function ManageUsersPage() {
           action={<InviteUserButton />}
         />
       ) : (
-        <div className="rounded-base border-2 border-border shadow-shadow overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -112,7 +111,6 @@ export default async function ManageUsersPage() {
               })}
             </TableBody>
           </Table>
-        </div>
       )}
 
       {/* Separator */}
