@@ -199,7 +199,7 @@ const ExpandableReviewForm = ({
     <div className="p-4 sm:p-6 bg-secondary border-y-2 border-border max-w-full overflow-hidden animate-in fade-in-0 slide-in-from-top-2 duration-300 font-base text-foreground">
       <div className="space-y-2">
         <h3 className="text-lg font-heading font-bold text-foreground">
-          Review Deteksi Keamanan
+          Tinjau Deteksi Keamanan
         </h3>
         <p className="text-sm text-muted-foreground">
           Lihat gambar dan perbarui status deteksi ini.
@@ -237,8 +237,8 @@ const ExpandableReviewForm = ({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="acknowledged">Acknowledged</SelectItem>
-                      <SelectItem value="false_alarm">False Alarm</SelectItem>
+                      <SelectItem value="acknowledged">Sudah Ditinjau</SelectItem>
+                      <SelectItem value="false_alarm">Alarm Palsu</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -270,6 +270,14 @@ const ExpandableReviewForm = ({
   );
 };
 
+// --- Status Label Map (Indonesian) ---
+const statusLabelMap: Record<string, string> = {
+  unacknowledged: 'Belum Ditinjau',
+  acknowledged: 'Sudah Ditinjau',
+  false_alarm: 'Alarm Palsu',
+  resolved: 'Selesai',
+};
+
 // --- Status Badge Helper ---
 function getStatusBadge(status: string) {
   const getBadgeClass = (s: string) => {
@@ -285,7 +293,7 @@ function getStatusBadge(status: string) {
     }
   };
   return (
-    <Badge className={getBadgeClass(status)}>{status.replace('_', ' ')}</Badge>
+    <Badge className={getBadgeClass(status)}>{statusLabelMap[status] || status}</Badge>
   );
 }
 
@@ -351,7 +359,7 @@ const CardReviewDialog = ({
             {format(new Date(log.created_at), 'dd MMM yyyy, HH:mm:ss')} —{' '}
             {confidenceValue !== null
               ? `Confidence: ${confidenceValue}%`
-              : 'No confidence data'}
+              : 'Data confidence tidak tersedia'}
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
@@ -389,9 +397,9 @@ const CardReviewDialog = ({
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="acknowledged">
-                          Acknowledged
+                          Sudah Ditinjau
                         </SelectItem>
-                        <SelectItem value="false_alarm">False Alarm</SelectItem>
+                        <SelectItem value="false_alarm">Alarm Palsu</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -529,7 +537,7 @@ const DetectionCard = ({
             variant={log.status === 'unacknowledged' ? 'default' : 'neutral'}
             onClick={() => onReview(log)}
           >
-            {log.status === 'unacknowledged' ? 'Review' : 'Edit Review'}
+            {log.status === 'unacknowledged' ? 'Tinjau' : 'Edit Tinjauan'}
           </Button>
         )}
       </CardContent>
@@ -586,7 +594,7 @@ export function KeamananDataTable({
       header: '',
       cell: ({ row }) => (
         <Button size="sm" onClick={() => row.toggleExpanded()}>
-          {row.getIsExpanded() ? 'Tutup' : 'Review'}
+          {row.getIsExpanded() ? 'Tutup' : 'Tinjau'}
         </Button>
       ),
       enableHiding: true
@@ -640,10 +648,10 @@ export function KeamananDataTable({
             <SelectValue placeholder="Filter status..." />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="unacknowledged">Unacknowledged</SelectItem>
-            <SelectItem value="acknowledged">Acknowledged</SelectItem>
-            <SelectItem value="false_alarm">False Alarm</SelectItem>
+            <SelectItem value="all">Semua Status</SelectItem>
+            <SelectItem value="unacknowledged">Belum Ditinjau</SelectItem>
+            <SelectItem value="acknowledged">Sudah Ditinjau</SelectItem>
+            <SelectItem value="false_alarm">Alarm Palsu</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex items-center gap-2">

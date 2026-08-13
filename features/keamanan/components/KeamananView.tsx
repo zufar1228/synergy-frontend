@@ -87,6 +87,16 @@ function exportLogsToCSV(logs: KeamananLog[]) {
 }
 
 // ====================================================
+// STATUS LABELS (Indonesian)
+// ====================================================
+const statusLabelMap: Record<string, string> = {
+  unacknowledged: 'Belum Ditinjau',
+  acknowledged: 'Sudah Ditinjau',
+  false_alarm: 'Alarm Palsu',
+  resolved: 'Selesai',
+};
+
+// ====================================================
 // COMPONENT
 // ====================================================
 export const KeamananView = ({ initialData }: { initialData: any }) => {
@@ -359,7 +369,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             disabled={logs.length === 0}
           >
             <Download className="mr-1.5 h-3.5 w-3.5" />
-            Export CSV
+            Ekspor CSV
           </Button>
         </div>
       </div>
@@ -504,7 +514,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
                             : 'text-gray-600'
                     )}
                   >
-                    {latestLog.status.replace('_', ' ')}
+                    {statusLabelMap[latestLog.status] || latestLog.status}
                   </p>
                 </div>
 
@@ -548,7 +558,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 sm:pb-2 px-3 sm:px-6 pt-3 sm:pt-6">
             <CardTitle className="text-xs sm:text-sm font-medium">
-              Avg. Confidence
+              Rata-rata Confidence
             </CardTitle>
             <Target className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-500" />
           </CardHeader>
@@ -606,7 +616,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             <p className="text-xs mt-0.5 truncate">
               {mounted && timeSinceDetection ? (
                 <span className="text-orange-500/80">
-                  {timeSinceDetection} lalu
+                  {timeSinceDetection}
                 </span>
               ) : (
                 <span className="text-orange-500/70">Klik untuk filter</span>
