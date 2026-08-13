@@ -30,7 +30,7 @@ import { isDemoMode } from '@/lib/demo/api-interceptor';
 import { DateRangePicker } from '@/components/ui/date-range-picker';
 import { AnimatedPageTitle } from '@/components/shared/AnimatedPageTitle';
 import { cn } from '@/lib/utils';
-import { format, formatDistanceToNow } from 'date-fns';
+import { format, isToday, isYesterday, differenceInDays } from 'date-fns';
 import { id as idLocale } from 'date-fns/locale';
 import {
   Camera,
@@ -200,12 +200,17 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
     if (!mounted) return;
     const updateTimer = () => {
       if (latestLog) {
-        setTimeSinceDetection(
-          formatDistanceToNow(new Date(latestLog.created_at), {
-            addSuffix: false,
-            locale: idLocale
-          })
-        );
+        const date = new Date(latestLog.created_at);
+        let label: string;
+        if (isToday(date)) {
+          label = 'hari ini';
+        } else if (isYesterday(date)) {
+          label = 'kemarin';
+        } else {
+          const days = differenceInDays(new Date(), date);
+          label = `${days} hari lalu`;
+        }
+        setTimeSinceDetection(label);
       } else {
         setTimeSinceDetection('');
       }
@@ -308,8 +313,8 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
   const toParam = searchParams.get('to');
   const dateRangeLabel =
     fromParam && toParam
-      ? `${format(new Date(fromParam), 'dd MMM')} - ${format(new Date(toParam), 'dd MMM yyyy')}`
-      : 'Semua waktu';
+      ? `${format(new Date(fromParam), 'dd MMM yyyy')} - ${format(new Date(toParam), 'dd MMM yyyy')}`
+      : `${summary.total_detections} kejadian`;
 
   const showAlertBanner = !alertDismissed && summary.unacknowledged_alerts > 0;
   const latestUnack = logs.find((l) => l.status === 'unacknowledged');
@@ -371,10 +376,10 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-red-700 dark:text-red-300">
-                {summary.unacknowledged_alerts} Deteksi Belum Ditinjau
+                {summary.unacknowledged_alerts} kejadian deteksi manusia belum ditinjau
               </p>
               <p className="text-xs text-red-600/80 dark:text-red-400/70 truncate">
-                Terakhir: {formatDate(latestUnack.created_at, 'dd/MM/yy HH:mm')}
+                Terakhir: {formatDate(latestUnack.created_at, 'dd/MM/yyyy HH:mm')}
                 {typeof latestUnack.confidence === 'number' &&
                   latestUnack.confidence > 0 &&
                   ` — Confidence: ${Math.round(latestUnack.confidence * 100)}%`}
@@ -439,30 +444,30 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
               {/* Info side */}
               <div className="md:col-span-1 flex flex-col gap-3 min-w-0">
                 <div className="rounded-base border-2 border-border p-3 overflow-hidden">
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex items-center gap-2 mb-1">
                     <Target className="h-4 w-4 shrink-0 text-muted-foreground" />
                     <p className="text-xs text-muted-foreground">
-                      Confidence YOLO
+                      Confidence Score
                     </p>
                   </div>
+                  <p className="text-[10px] text-muted-foreground/70 mb-2">
+                    Tingkat kemungkinan objek yang terdeteksi adalah manusia
+                  </p>
                   {latestConfidence !== null ? (
                     <div className="space-y-2">
-                      <div className="flex items-end justify-between gap-3">
+                      <div className="flex flex-col gap-1">
                         <p
                           className={cn(
                             'text-3xl font-bold tabular-nums',
                             latestConfidence >= 80
-                              ? 'text-green-600'
+                              ? 'text-green-600 dark:text-green-400'
                               : latestConfidence >= 50
-                                ? 'text-yellow-600'
-                                : 'text-red-600'
+                                ? 'text-yellow-600 dark:text-yellow-400'
+                                : 'text-red-600 dark:text-red-400'
                           )}
                         >
                           {latestConfidence}%
                         </p>
-                        <span className="text-xs text-muted-foreground text-right">
-                          Tingkat keyakinan model YOLO
-                        </span>
                       </div>
                       <div className="h-2.5 rounded-full bg-muted overflow-hidden">
                         <div

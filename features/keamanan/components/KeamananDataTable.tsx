@@ -35,7 +35,6 @@ import {
   X
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -107,9 +106,12 @@ function ReviewConfidencePanel({ log }: { log: KeamananLog }) {
       <div className="flex items-center gap-2 mb-2">
         <Target className="h-4 w-4 shrink-0 text-muted-foreground" />
         <h4 className="text-sm font-heading font-bold text-foreground">
-          Confidence YOLO
+          Confidence Score
         </h4>
       </div>
+      <p className="text-[10px] text-muted-foreground/70 mb-2">
+        Tingkat kemungkinan objek yang terdeteksi adalah manusia
+      </p>
       {confidenceValue !== null ? (
         <div className="space-y-2">
           <div className="flex items-end justify-between gap-3">
@@ -117,7 +119,7 @@ function ReviewConfidencePanel({ log }: { log: KeamananLog }) {
               {confidenceValue}%
             </p>
             <span className="text-xs text-muted-foreground">
-              Tingkat keyakinan deteksi orang
+              Tingkat kemungkinan deteksi manusia
             </span>
           </div>
           <div className="h-2.5 rounded-full bg-muted overflow-hidden">
@@ -587,7 +589,7 @@ export function KeamananDataTable({
       accessorKey: 'created_at',
       header: 'Waktu',
       cell: ({ row }) =>
-        format(new Date(row.getValue('created_at')), 'dd MMM, HH:mm:ss')
+        format(new Date(row.getValue('created_at')), 'dd MMM yyyy, HH:mm:ss')
     },
     {
       id: 'actions',
@@ -631,23 +633,30 @@ export function KeamananDataTable({
     (table.getColumn('status')?.getFilterValue() as string) ?? '';
   const filteredDataForCards = React.useMemo(() => {
     if (!statusFilter) return data;
-    return data.filter((log) =>
-      log.status.toLowerCase().includes(statusFilter.toLowerCase())
-    );
+    return data.filter((log) => log.status === statusFilter);
   }, [data, statusFilter]);
 
   return (
     <div className="w-full space-y-4">
       {/* Toolbar: Filter + View Toggle */}
       <div className="flex items-center justify-between gap-3 py-4">
-        <Input
-          placeholder="Filter status..."
-          value={statusFilter}
-          onChange={(event) =>
-            table.getColumn('status')?.setFilterValue(event.target.value)
+        <Select
+          value={statusFilter || 'all'}
+          onValueChange={(value) =>
+            table.getColumn('status')?.setFilterValue(value === 'all' ? '' : value)
           }
-          className="max-w-sm"
-        />
+        >
+          <SelectTrigger className="max-w-[200px] h-9">
+            <SelectValue placeholder="Filter status..." />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Semua Status</SelectItem>
+            <SelectItem value="unacknowledged">Belum Ditinjau</SelectItem>
+            <SelectItem value="acknowledged">Dikonfirmasi</SelectItem>
+            <SelectItem value="resolved">Selesai</SelectItem>
+            <SelectItem value="false_alarm">Alarm Palsu</SelectItem>
+          </SelectContent>
+        </Select>
         <div className="flex items-center gap-2">
           <Button
             variant={viewMode === 'table' ? 'default' : 'neutral'}
