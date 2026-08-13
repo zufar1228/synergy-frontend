@@ -138,7 +138,7 @@ function ReviewConfidencePanel({ log }: { log: KeamananLog }) {
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Persentase confidence YOLO tidak tersedia untuk deteksi ini.
+          Persentase confidence YOLOv8n tidak tersedia untuk deteksi ini.
         </p>
       )}
     </div>

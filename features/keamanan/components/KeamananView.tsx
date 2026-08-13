@@ -485,7 +485,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      Persentase confidence YOLO belum tersedia.
+                      Persentase confidence YOLOv8n belum tersedia.
                     </p>
                   )}
                 </div>
@@ -568,7 +568,7 @@ export const KeamananView = ({ initialData }: { initialData: any }) => {
               {avgConfidence !== null ? `${avgConfidence}%` : '-'}
             </div>
             <p className="text-xs text-muted-foreground mt-0.5 truncate">
-              YOLOv8 Detection
+              YOLOv8n Detection
             </p>
           </CardContent>
         </Card>
