@@ -674,7 +674,7 @@ export function KeamananDataTable({
             onClick={() => setViewMode('card')}
           >
             <LayoutGrid className="h-4 w-4" />
-            <span className="hidden sm:inline ml-1.5">Kartu</span>
+            <span className="hidden sm:inline ml-1.5">Grid</span>
           </Button>
         </div>
       </div>
