@@ -237,11 +237,6 @@ const ExpandableReviewForm = ({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {field.value === 'resolved' && (
-                        <SelectItem value="resolved" disabled>
-                          Resolved
-                        </SelectItem>
-                      )}
                       <SelectItem value="acknowledged">Acknowledged</SelectItem>
                       <SelectItem value="false_alarm">False Alarm</SelectItem>
                     </SelectContent>
@@ -393,11 +388,6 @@ const CardReviewDialog = ({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {field.value === 'resolved' && (
-                          <SelectItem value="resolved" disabled>
-                            Resolved
-                          </SelectItem>
-                        )}
                         <SelectItem value="acknowledged">
                           Acknowledged
                         </SelectItem>
@@ -650,11 +640,10 @@ export function KeamananDataTable({
             <SelectValue placeholder="Filter status..." />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Semua Status</SelectItem>
-            <SelectItem value="unacknowledged">Belum Ditinjau</SelectItem>
-            <SelectItem value="acknowledged">Dikonfirmasi</SelectItem>
-            <SelectItem value="resolved">Selesai</SelectItem>
-            <SelectItem value="false_alarm">Alarm Palsu</SelectItem>
+            <SelectItem value="all">All Statuses</SelectItem>
+            <SelectItem value="unacknowledged">Unacknowledged</SelectItem>
+            <SelectItem value="acknowledged">Acknowledged</SelectItem>
+            <SelectItem value="false_alarm">False Alarm</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex items-center gap-2">
